@@ -121,7 +121,7 @@ For these conventions, there is something called _Fajr angle_ and _Isha angle_ w
 | 17  |   Tehran    |    17.7    |     14     |                  |                             Calculation method from Institute of Geophysics at University of Tehran.                             |
 | 18  |   Jafari    |     16     |     14     |                  |                     Calculation method from Shia Ithna Ashari that used in some Shia communities worldwide.                      |
 
-These conventions are gatehered from various sources:
+These conventions are gathered from various sources:
 
 - [PrayTimes.org][angle-praytimes]
 - [IslamicFinder.us][angle-islamicfinder]
