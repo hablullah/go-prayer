@@ -130,7 +130,11 @@ func Calculate(cfg Config, year int) ([]Schedule, error) {
 	for i, s := range schedules {
 		// Apply Isha times for convention where Isha time is fixed after Maghrib
 		if fixedMaghribDuration > 0 {
-			s.Isha = s.Maghrib.Add(fixedMaghribDuration)
+			if s.Maghrib.IsZero() {
+				s.Isha = time.Time{}
+			} else {
+				s.Isha = s.Maghrib.Add(fixedMaghribDuration)
+			}
 		}
 
 		// Apply time correction
