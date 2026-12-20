@@ -87,3 +87,32 @@ func assertLTE[T int | float64 | time.Duration](t *testing.T, a T, b T, msg stri
 		t.Error(msg)
 	}
 }
+
+func TestCalculateFixedMaghribDurationZeroMaghrib(t *testing.T) {
+	// High-latitude location (Tromso, Norway) without HighLatitudeAdapter has polar days
+	// where the sun does not set (Maghrib is zero). Conventions with fixed MaghribDuration
+	// (such as UmmAlQura) must keep Isha as zero rather than producing 0001-01-01 01:30:00.
+	schedules, err := prayer.Calculate(prayer.Config{
+		Latitude:           69.6492,
+		Longitude:          18.9553,
+		Timezone:           time.UTC,
+		TwilightConvention: prayer.UmmAlQura(),
+		PreciseToSeconds:   true,
+	}, 2023)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	checkedZero := 0
+	for _, s := range schedules {
+		if s.Maghrib.IsZero() {
+			checkedZero++
+			if !s.Isha.IsZero() {
+				t.Fatalf("on %s Maghrib is zero, expected zero Isha, got %v", s.Date, s.Isha)
+			}
+		}
+	}
+	if checkedZero == 0 {
+		t.Fatalf("expected at least one polar day with zero Maghrib")
+	}
+}
